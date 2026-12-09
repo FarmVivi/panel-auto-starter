@@ -45,16 +45,10 @@ Jars land in `panel-auto-starter-{bungee,velocity}/target/`.
 These are not style preferences. Breaking one causes bugs that are painful to
 diagnose, and each is guarded by a test.
 
-**1. No panel library type crosses the abstraction.**
-`PanelClient` and `PanelServer` (package `…panelautostarter.panel`) must never
-expose `ClientServer`, `PteroClient`, `PteroAction` or `UtilizationState`.
-Pterodactyl4J is confined to `panel/pterodactyl/`. This is what allows a future
-Pelican divergence to be handled by overriding one method.
-
-```bash
-# Must only ever return files under panel/pterodactyl/
-grep -rn "mattmalec" panel-auto-starter-common/src/main/java
-```
+**1. Panel transport stays behind the abstraction.**
+`PanelClient` and `PanelServer` expose only plugin types. Pterodactyl and
+Pelican share the JDK HTTP client implementation under `panel/pterodactyl/`.
+`PelicanPanelClient` is the extension point for a future API divergence.
 
 **2. The presentation cache is separate from the state machine.**
 `MinecraftServer` holds two distinct ping fields on purpose:
@@ -241,10 +235,7 @@ working tree merges them; the split afterwards is fiddly. Stage by path.
   a runtime dependency.
 - **Dependency updates come from Renovate** (`renovate.json5`), which replaced
   Dependabot. Work each PR through the `update-deps` skill
-  (`.claude/skills/update-deps/`), not on a green build alone. Dependabot
-  ordered Pterodactyl4J's `2.BETA_<n>` versions character by character and kept
-  proposing downgrades; Renovate orders them correctly (checked against its
-  Maven comparator), so that library no longer needs watching by hand.
+  (`.claude/skills/update-deps/`), not on a green build alone.
 - **Pelican panels older than `1.0.0-beta15`** never display the full API token,
   only its 16-character identifier, which yields a `401`. See the README.
 - **Mockito is attached as an explicit `-javaagent`**, wired through
@@ -295,7 +286,7 @@ Before tagging, confirm the four things that a green suite does not:
 V=panel-auto-starter-velocity/target/panel-auto-starter-velocity-*[0-9]-SNAPSHOT.jar
 javap -verbose -cp panel-auto-starter-velocity/target/classes \
   fr.farmvivi.panelautostarter.velocity.VelocityPlugin | grep major   # 65
-grep -rn "mattmalec" panel-auto-starter-common/src/main/java | grep -v /panel/pterodactyl/
+unzip -l $V | grep -c com/mattmalec   # 0
 unzip -l $V | grep -c retrooper/packetevents  # 0
 unzip -l $V | grep -c lang/messages           # 2
 unzip -l $V | grep -c com/google/common       # 0

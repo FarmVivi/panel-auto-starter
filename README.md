@@ -383,7 +383,7 @@ Multi-module Maven project:
 
 Panel access goes through the `PanelClient` and `PanelServer` interfaces (package `fr.farmvivi.panelautostarter.panel`), which expose **no type** from the underlying library.
 
-Because Pelican's client API is deliberately kept compatible with Pterodactyl's, a single implementation — backed by [Pterodactyl4J](https://github.com/mattmalec/Pterodactyl4J) — serves both panels today. `PelicanPanelClient` extends the Pterodactyl implementation without overriding anything; it exists as the extension point for the day Pelican diverges on an endpoint.
+A shared REST client in the common module serves Pterodactyl and Pelican. The configured panel URL, Client API key, and server identifiers work the same way on upgrade. `PelicanPanelClient` remains the extension point for panel-specific behavior.
 
 ## Building
 

@@ -1,7 +1,7 @@
 package fr.farmvivi.panelautostarter.panel;
 
 import fr.farmvivi.panelautostarter.panel.pelican.PelicanPanelClient;
-import fr.farmvivi.panelautostarter.panel.pterodactyl.Pterodactyl4JPanelClient;
+import fr.farmvivi.panelautostarter.panel.pterodactyl.PterodactylPanelClient;
 
 /**
  * Construit le {@link PanelClient} correspondant au panel configuré.
@@ -20,7 +20,7 @@ public final class PanelClientFactory {
      */
     public static PanelClient create(PanelType type, String url, String token) {
         return switch (type) {
-            case PTERODACTYL -> new Pterodactyl4JPanelClient(url, token);
+            case PTERODACTYL -> new PterodactylPanelClient(url, token);
             case PELICAN -> new PelicanPanelClient(url, token);
         };
     }

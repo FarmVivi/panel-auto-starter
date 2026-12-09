@@ -1,7 +1,7 @@
 package fr.farmvivi.panelautostarter.panel;
 
 import fr.farmvivi.panelautostarter.panel.pelican.PelicanPanelClient;
-import fr.farmvivi.panelautostarter.panel.pterodactyl.Pterodactyl4JPanelClient;
+import fr.farmvivi.panelautostarter.panel.pterodactyl.PterodactylPanelClient;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * Tests de la fabrique de clients de panel.
  * <p>
- * La construction d'un client n'ouvre aucune connexion réseau : Pterodactyl4J
+ * La construction d'un client n'ouvre aucune connexion réseau : le client REST
  * se contente de mémoriser l'URL et le token, les appels HTTP n'ont lieu qu'à
  * l'usage. Ces tests peuvent donc utiliser une URL fictive.
  */
@@ -21,8 +21,8 @@ public class PanelClientFactoryTest {
     public void testCreatePterodactylClient() {
         PanelClient client = PanelClientFactory.create(PanelType.PTERODACTYL, URL, TOKEN);
 
-        assertInstanceOf(Pterodactyl4JPanelClient.class, client,
-                "PTERODACTYL doit produire un Pterodactyl4JPanelClient");
+        assertInstanceOf(PterodactylPanelClient.class, client,
+                "PTERODACTYL doit produire un PterodactylPanelClient");
         assertEquals(PanelType.PTERODACTYL, client.getType(),
                 "Le client doit se déclarer comme Pterodactyl");
     }
@@ -47,8 +47,8 @@ public class PanelClientFactoryTest {
     public void testPelicanClientExtendsPterodactylImplementation() {
         PanelClient client = PanelClientFactory.create(PanelType.PELICAN, URL, TOKEN);
 
-        assertInstanceOf(Pterodactyl4JPanelClient.class, client,
-                "PelicanPanelClient doit hériter de l'implémentation Pterodactyl4J");
+        assertInstanceOf(PterodactylPanelClient.class, client,
+                "PelicanPanelClient doit hériter de l'implémentation REST Pterodactyl");
     }
 
     @Test

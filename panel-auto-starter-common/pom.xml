@@ -80,13 +80,6 @@
             <scope>compile</scope>
         </dependency>
 
-        <!-- Pterodactyl4J -->
-        <dependency>
-            <groupId>com.mattmalec</groupId>
-            <artifactId>Pterodactyl4J</artifactId>
-            <scope>compile</scope>
-        </dependency>
-
         <!-- Test dependencies -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>

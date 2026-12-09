@@ -38,7 +38,6 @@
         <gson.version>2.15.0</gson.version>
         <!-- bungeecord-api et bungeecord-config partagent la meme ligne de version -->
         <bungeecord.version>1.21-R0.4</bungeecord.version>
-        <pterodactyl4j.version>2.BETA_142</pterodactyl4j.version>
         <velocity.version>4.3.1</velocity.version>
         <junit.version>6.1.3</junit.version>
         <snakeyaml.version>2.7</snakeyaml.version>
@@ -63,11 +62,6 @@
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
 
-        <repository>
-            <id>mattmalec-repo</id>
-            <name>Mattmalec Repository</name>
-            <url>https://repo.mattmalec.com/repository/releases</url>
-        </repository>
     </repositories>
 
     <dependencyManagement>
@@ -162,14 +156,6 @@
                         <artifactId>guava</artifactId>
                     </exclusion>
                 </exclusions>
-            </dependency>
-
-            <!-- Pterodactyl4J -->
-            <dependency>
-                <groupId>com.mattmalec</groupId>
-                <artifactId>Pterodactyl4J</artifactId>
-                <version>${pterodactyl4j.version}</version>
-                <scope>compile</scope>
             </dependency>
 
             <!-- BungeeCord API : remplace waterfall-api, dont le projet est EOL
