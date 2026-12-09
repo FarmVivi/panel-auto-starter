@@ -233,12 +233,13 @@ déclarer l'action vérifiée.
 
 ## MAJ en attente
 
-### PacketEvents 2.14.0 → 2.15.0 et Velocity 4.3.1 → version stable avec Minecraft 26.4
+### Velocity 4.3.1 → version stable avec Minecraft 26.4
 
-PacketEvents ajoute le protocole 26.4. Au 9 décembre 2026, son support dans Velocity est
+PacketEvents est passé à 2.15.0 après comparaison des identifiants des paquets utilisés
+par le menu pour les clients 1.20.5 à 26.3. Vérifier séparément la prise en charge complète
+de 26.4 sur Velocity. Au 9 décembre 2026, son support est
 [intégré en amont](https://github.com/PaperMC/Velocity/pull/1913) et la dernière version
-stable reste 4.3.1. Reprendre [Renovate #191](https://github.com/FarmVivi/panel-auto-starter/pull/191)
-avec la première version stable indiquant le support de 26.4 sur
+stable reste 4.3.1. Reprendre dès qu'une version stable indiquera le support de 26.4 sur
 [PaperMC](https://papermc.io/downloads/velocity), puis essayer le menu coffre avec un client 26.4.
 
 <!-- Format : ### <dépendance> <actuelle> → <cible>
