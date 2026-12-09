@@ -6,6 +6,9 @@
   $schema: 'https://docs.renovatebot.com/renovate-schema.json',
   extends: [
     'config:recommended',
+    'abandonments:recommended',
+    ':configMigration',
+    'helpers:pinGitHubActionDigests',
     // History reads chore(deps) / chore(deps-dev), the Dependabot convention.
     // Renovate's default would label runtime bumps "fix", which is wrong here:
     // a bump is not a bug fix for server owners until proven otherwise.
@@ -13,6 +16,7 @@
     ':semanticCommitTypeAll(chore)',
   ],
   timezone: 'Europe/Paris',
+  automerge: false,
   // One batch a week instead of Dependabot's daily trickle: every PR costs a
   // full review pass, and a week rarely matters for a proxy plugin.
   // Security updates ignore this schedule (vulnerabilityAlerts default).
@@ -57,4 +61,9 @@
       allowedVersions: '/^(25|29|33|37)(\\..*)?$/',
     },
   ],
+  prHourlyLimit: 0,
+  prConcurrentLimit: 0,
+  branchConcurrentLimit: 0,
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: { labels: ['dependencies', 'security'] }
 }
