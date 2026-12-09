@@ -153,9 +153,10 @@ Seulement après accord :
 ```bash
 git add pom.xml */pom.xml && git -c commit.gpgsign=false commit -m "chore: release X.Y.Z"  # si la version a bougé
 git push origin master
-gh run list --branch master --limit 1        # le workflow SonarQube du push
+SHA=$(git rev-parse HEAD)
+gh run list --workflow sonarqube-analysis.yml --branch master --commit "$SHA" --event push
 gh run watch <id> --exit-status              # vert avant de taguer
-gh release create vX.Y.Z --target master --title "vX.Y.Z - …" --notes-file <notes.md>
+gh release create vX.Y.Z --target "$SHA" --title "vX.Y.Z - …" --notes-file <notes.md>
 ```
 
 Attendre la CI du push avant de taguer : c'est le premier endroit où une action GitHub montée
@@ -167,7 +168,7 @@ rattrape mal.
 Le workflow `Release Build` construit et attache les deux jars.
 
 ```bash
-gh run list --workflow "Release Build" --limit 1
+gh run list --workflow release-build.yml --branch vX.Y.Z --commit "$SHA" --event release
 gh run watch <id> --exit-status
 gh release view vX.Y.Z --json assets -q '.assets[] | .name + " " + (.size|tostring)'
 ```
@@ -219,3 +220,4 @@ Signaler dans le rapport final ce qui a été ajouté, élagué ou corrigé dans
 | Date | Version | Ce que le passage a changé dans le skill |
 |---|---|---|
 | 2026-11-07 | v3.4.3 | Premier passage. Ajouts : attendre la CI du push avant de taguer, contrôles sur les jars téléchargés (`bungee.yml`), PR obsolètes à fermer, piège des promesses de comportement. Rien d'élagué : tout a servi. |
+| 2026-12-09 | v3.4.4 | Filtrer les runs par workflow, événement et SHA pour éviter les exécutions Dependabot concurrentes. Taguer le SHA vert et contrôler les deux JARs publiés. |
