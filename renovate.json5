@@ -17,10 +17,7 @@
   ],
   timezone: 'Europe/Paris',
   automerge: false,
-  // One batch a week instead of Dependabot's daily trickle: every PR costs a
-  // full review pass, and a week rarely matters for a proxy plugin.
-  // Security updates ignore this schedule (vulnerabilityAlerts default).
-  schedule: ['* 0-5 * * 1'],
+  schedule: ['at any time'],
   labels: ['dependencies'],
   prBodyNotes: [
     'Before merging, run the `update-deps` skill on this PR: release notes for every intermediate version, impact checked against real usage, full `mvn clean verify -P release`.',
