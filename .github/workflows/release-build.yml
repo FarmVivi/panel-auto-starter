@@ -44,7 +44,7 @@ jobs:
 
       # Upload des JARs sur la release GitHub
       - name: Upload JARs to release
-        uses: softprops/action-gh-release@v3.0.4
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             panel-auto-starter-bungee/target/panel-auto-starter-bungee-*.jar
