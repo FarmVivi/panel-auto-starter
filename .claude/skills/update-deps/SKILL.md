@@ -36,9 +36,9 @@ Avant tout bump, situer la dépendance dans ce tableau. C'est lui qui dit où ch
 | `packetevents-api` | `provided`, optionnelle | le plugin PacketEvents s'il est installé (jamais shadé) |
 | `gson` | `provided` | le proxy |
 | `adventure-*` | `compile`, exclu du shade Velocity | Velocity : le proxy. BungeeCord : notre jar (il n'a pas Adventure) |
-| `slf4j-api` | `runtime` (Pterodactyl4J), exclu des deux shades | le proxy (BungeeCord depuis 2021) |
+| `slf4j-api` | fourni par les proxys, exclu des deux shades | le proxy |
 | `bungeecord-config` | `compile`, exclu du shade BungeeCord | BungeeCord : le proxy. Velocity : notre jar |
-| `Pterodactyl4J`, okhttp, okio, `org.json` | `compile` / `runtime`, shadés | notre jar, partout |
+| `java.net.http.HttpClient` | module du JDK | le JDK, pour le client REST commun Pterodactyl/Pelican |
 | Guava | exclu à la source | personne ne l'appelle (vérifié au bytecode) |
 | `junit-jupiter`, `mockito-core`, `snakeyaml` | `test` | personne en prod |
 | plugins Maven, actions, JDK | build | la CI / le poste |
@@ -130,6 +130,9 @@ la PR reflète le travail, ou en local puis fermer la PR : le demander à l'util
 
 - `mvn clean verify -P release` avec **JDK 25**, à lire dans `mvn -v` : le `java` du shell
   peut être un autre JDK (1.8 sur ce poste) sans que Maven l'utilise.
+- Sous un bac à sable, les tests du client REST doivent pouvoir ouvrir un port local.
+  Si le serveur X11 est inaccessible, lancer Maven avec
+  `JDK_JAVA_OPTIONS=-Djava.awt.headless=true` pour les tests de favicon.
 - **Zéro nouveau warning.** Faire le build de référence sur `master` **avant** de bumper, puis
   comparer en neutralisant les numéros de ligne :
 
@@ -198,9 +201,8 @@ l'absence de mise à jour) du skill dans le rapport final.
 - **`bungeecord.version`** : partagée par `bungeecord-api` et `bungeecord-config`.
 - **`mockito.version`** : attaché en `-javaagent` via `maven-dependency-plugin` (argLine de
   surefire). Un changement de packaging de l'agent casse tous les tests d'un coup.
-- **`Pterodactyl4J`** : dépôt hors Central (`repo.mattmalec.com`), numérotation `2.BETA_<n>`.
-  Confiné à `panel/pterodactyl/` (invariant 1). Il sert aussi pour Pelican, qu'il ne vise pas :
-  relire les appels HTTP réellement faits, pas seulement l'API Java.
+
+
 - **JDK de la CI** : LTS seulement (règle dans `renovate.json5`).
 
 ## Renovate
@@ -231,7 +233,13 @@ déclarer l'action vérifiée.
 
 ## MAJ en attente
 
-_Aucune pour l'instant._
+### PacketEvents 2.14.0 → 2.15.0 et Velocity 4.3.1 → version stable avec Minecraft 26.4
+
+PacketEvents ajoute le protocole 26.4. Au 9 décembre 2026, son support dans Velocity est
+[intégré en amont](https://github.com/PaperMC/Velocity/pull/1913) et la dernière version
+stable reste 4.3.1. Reprendre [Renovate #191](https://github.com/FarmVivi/panel-auto-starter/pull/191)
+avec la première version stable indiquant le support de 26.4 sur
+[PaperMC](https://papermc.io/downloads/velocity), puis essayer le menu coffre avec un client 26.4.
 
 <!-- Format : ### <dépendance> <actuelle> → <cible>
      Bloquant : … (mesuré comment)
