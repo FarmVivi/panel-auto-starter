@@ -24,6 +24,15 @@
   ],
   packageRules: [
     {
+      // Override the default Central lookup to avoid rate limits on shared runners.
+      matchDatasources: ['maven'],
+      registryUrls: [
+        'https://maven-central.storage-download.googleapis.com/maven2/',
+        'https://repo.codemc.io/repository/maven-releases/',
+        'https://repo.papermc.io/repository/maven-public/',
+      ],
+    },
+    {
       // Test libraries and build plugins never reach the shipped jar.
       description: 'Keep the deps / deps-dev split of the existing history',
       matchManagers: ['maven'],
