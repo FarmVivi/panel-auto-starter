@@ -223,7 +223,10 @@ LOG_LEVEL=debug LOG_FORMAT=json RENOVATE_BASE_DIR=<scratchpad>/renov-cache \
 
 Le message `packageFiles with updates` du log liste chaque dépendance et les MAJ proposées. Les
 nombreux `error fetching versions … not-found` sont normaux : Renovate interroge chaque dépôt du
-pom et seul celui qui héberge l'artefact répond. Préfixer la commande par
+lookup et seul celui qui héberge l'artefact répond. Pour vérifier une surcharge de `registryUrls`,
+chercher les requêtes `GET` dans le log : la liste affichée sous `packageFiles with updates`
+contient les dépôts extraits du POM, dont Central, même quand les requêtes utilisent le miroir.
+Préfixer la commande par
 `GITHUB_COM_TOKEN=$(gh auth token)` : sans token, les actions GitHub sortent en
 `github-token-required` et seules les MAJ Maven sont vérifiées.
 
@@ -233,14 +236,8 @@ déclarer l'action vérifiée.
 
 ## MAJ en attente
 
-### Velocity 4.3.1 → version stable avec Minecraft 26.4
-
-PacketEvents est passé à 2.15.0 après comparaison des identifiants des paquets utilisés
-par le menu pour les clients 1.20.5 à 26.3. Vérifier séparément la prise en charge complète
-de 26.4 sur Velocity. Au 9 décembre 2026, son support est
-[intégré en amont](https://github.com/PaperMC/Velocity/pull/1913) et la dernière version
-stable reste 4.3.1. Reprendre dès qu'une version stable indiquera le support de 26.4 sur
-[PaperMC](https://papermc.io/downloads/velocity), puis essayer le menu coffre avec un client 26.4.
+Velocity 4.4.0 et PacketEvents 2.15.1 prennent en charge Minecraft 26.4.
+L'essai du menu coffre avec un client 26.4 sur un vrai proxy reste à faire.
 
 <!-- Format : ### <dépendance> <actuelle> → <cible>
      Bloquant : … (mesuré comment)
