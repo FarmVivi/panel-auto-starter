@@ -182,7 +182,10 @@ les contrôles dessus : c'est ce que les gens installent.
 gh release download vX.Y.Z -R FarmVivi/panel-auto-starter -D <dossier-vide>
 unzip -p panel-auto-starter-velocity-X.Y.Z.jar velocity-plugin.json | grep '"version"'
 unzip -p panel-auto-starter-bungee-X.Y.Z.jar bungee.yml | grep version   # bungee.yml, pas plugin.yml
+gh release view vX.Y.Z --json assets --jq '.assets[] | [.name, .digest] | @tsv'
 ```
+
+Comparer les empreintes SHA-256 affichées par GitHub à celles des deux fichiers téléchargés.
 
 Les PR rendues obsolètes par la release (bump déjà appliqué sur `master`) se ferment avec un
 commentaire qui cite le commit. En mode auto, `gh pr close` est refusé : le laisser à
@@ -221,3 +224,4 @@ Signaler dans le rapport final ce qui a été ajouté, élagué ou corrigé dans
 |---|---|---|
 | 2026-11-07 | v3.4.3 | Premier passage. Ajouts : attendre la CI du push avant de taguer, contrôles sur les jars téléchargés (`bungee.yml`), PR obsolètes à fermer, piège des promesses de comportement. Rien d'élagué : tout a servi. |
 | 2026-12-09 | v3.4.4 | Filtrer les runs par workflow, événement et SHA pour éviter les exécutions Dependabot concurrentes. Taguer le SHA vert et contrôler les deux JARs publiés. |
+| 2026-12-13 | v3.4.5 | Récupérer les tags avant de choisir le numéro : `v3.4.4` existait sur GitHub mais manquait dans le clone local. Les deux JARs téléchargés correspondent aux empreintes SHA-256 de GitHub. |
