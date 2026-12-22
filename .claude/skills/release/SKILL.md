@@ -186,8 +186,8 @@ gh release view vX.Y.Z --json assets --jq '.assets[] | [.name, .digest] | @tsv'
 
 Comparer les empreintes SHA-256 affichées par GitHub à celles des deux fichiers téléchargés.
 
-Les PR rendues obsolètes par la release (bump déjà appliqué sur `master`) se ferment avec un
-commentaire qui cite le commit. En mode auto, `gh pr close` est refusé : le laisser à
+Renovate ferme de lui-même ses PR dont le bump est déjà sur `master` (« autoclosed ») : vérifier
+avec `gh pr list`. S'il en reste, `gh pr close` est refusé en mode auto : le laisser à
 l'utilisateur.
 
 ### 8. Entretenir ce skill (dernière étape, systématique)
@@ -215,6 +215,8 @@ Signaler dans le rapport final ce qui a été ajouté, élagué ou corrigé dans
   du panel « la tentative suivante marche » ; le code (`MinecraftServer`, fenêtre de 15 min en
   `STARTING`) disait le contraire. Pour chaque phrase qui décrit ce qui se passe en cas
   d'échec, relire le code qui le décide avant de publier.
+- **Release sans contenu.** Monter `velocity-api` ou PacketEvents (`provided`) laisse le jar
+  identique. Le dire à l'utilisateur avant de publier plutôt que d'annoncer un gain.
 
 ## Journal des passages
 
@@ -223,3 +225,4 @@ Signaler dans le rapport final ce qui a été ajouté, élagué ou corrigé dans
 | 2026-11-07 | v3.4.3 | Premier passage. Ajouts : attendre la CI du push avant de taguer, contrôles sur les jars téléchargés (`bungee.yml`), PR obsolètes à fermer, piège des promesses de comportement. Rien d'élagué : tout a servi. |
 | 2026-12-09 | v3.4.4 | Filtrer les runs par workflow, événement et SHA pour éviter les exécutions Dependabot concurrentes. Taguer le SHA vert et contrôler les deux JARs publiés. |
 | 2026-12-13 | v3.4.5 | Récupérer les tags avant de choisir le numéro : `v3.4.4` existait sur GitHub mais manquait dans le clone local. Les deux JARs téléchargés correspondent aux empreintes SHA-256 de GitHub. |
+| 2026-12-22 | v3.4.6 | `action-gh-release` 3.1.0 validée en conditions réelles : deux JARs attachés, empreintes conformes. Piège ajouté : une release limitée à des dépendances `provided` ne change rien au jar livré. |
