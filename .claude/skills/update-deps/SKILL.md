@@ -111,8 +111,8 @@ cible. Rendre un verdict explicite par point : « concerné / pas concerné, par
 ### 4. Bumper
 
 Une seule propriété dans le `pom.xml` racine, plus les références jumelles du §1. Monter dans le
-même lot ce que l'exigence d'environnement impose. Les fichiers suivis sont en CRLF : préférer
-l'outil Edit, ou des motifs `\r?\n`.
+même lot ce que l'exigence d'environnement impose. Les fins de ligne dépendent du checkout (LF ici, CRLF possible
+sous Windows) : préférer l'outil Edit, ou des motifs `\r?\n`.
 
 Si le bump vient d'une PR Renovate, travailler sur sa branche (`gh pr checkout <n>`) pour que
 la PR reflète le travail, ou en local puis fermer la PR : le demander à l'utilisateur.
@@ -152,8 +152,7 @@ la PR reflète le travail, ou en local puis fermer la PR : le demander à l'util
   comportement identifié au §3, et **le vérifier en cassant le code** (AGENTS.md, *Working
   method* : copie de côté, mutation qui échoue si le motif est absent, une seule classe de test,
   restauration, `diff`).
-- Les quatre contrôles d'AGENTS.md, *Releasing* (bytecode 65, `mattmalec` confiné,
-  PacketEvents non shadé, deux bundles `lang/messages`), sur le jar nommé, pas sur un glob.
+- Les contrôles d'AGENTS.md, *Releasing*, sur le jar nommé, pas sur un glob.
 - Ce qui ne se teste pas ici (menus coffre, comportement sur un vrai proxy) : le dire, et
   proposer à l'utilisateur ce qu'il doit essayer sur son réseau.
 
@@ -207,7 +206,7 @@ l'absence de mise à jour) du skill dans le rapport final.
 
 ## Renovate
 
-Configuration : `renovate.json5` à la racine. MAJ hebdomadaires (lundi matin, Europe/Paris),
+Configuration : `renovate.json5` à la racine. PR ouvertes dès qu'une MAJ sort (`at any time`),
 actions GitHub non majeures groupées, `velocity-api` et PacketEvents prioritaires et annotés.
 Les dépendances qui partagent une propriété Maven sont regroupées par Renovate lui-même.
 

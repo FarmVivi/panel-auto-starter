@@ -63,7 +63,7 @@ et comparer les logs normalisés : la différence attendue est nulle.
 La config par défaut suffit à exercer presque tout :
 
 - le démarrage charge la config (`bungeecord-config` + snakeyaml), les traductions, et
-  Pterodactyl4J fait une vraie requête vers `panel.exemple.com` (okhttp, `org.json`) ;
+  le client REST du panel (`java.net.http`) fait une vraie requête vers `panel.exemple.com` ;
 - le ping via un **forced host** qui pointe vers `lobby` passe par le MOTD du plugin
   (Velocity : `lobby.example.com` par défaut ; BungeeCord : remplacer `pvp.md-5.net: pvp` par
   `pvp.md-5.net: lobby` dans `config.yml` puis redémarrer). Un ping sur l'adresse nue renvoie le

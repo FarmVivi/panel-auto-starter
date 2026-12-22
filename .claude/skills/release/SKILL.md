@@ -86,7 +86,6 @@ done
 unzip -l panel-auto-starter-velocity/target/panel-auto-starter-velocity-X.Y.Z-SNAPSHOT.jar | grep -c net/kyori   # 0
 javap -verbose -cp panel-auto-starter-velocity/target/classes \
   fr.farmvivi.panelautostarter.velocity.VelocityPlugin | grep major     # 65
-grep -rn mattmalec panel-auto-starter-common/src/main/java | grep -v /panel/pterodactyl/   # rien
 ```
 
 Une taille de jar qui bouge beaucoup depuis la release précédente se comprend avant de publier
@@ -210,9 +209,8 @@ Signaler dans le rapport final ce qui a été ajouté, élagué ou corrigé dans
   taguer sans monter la version (§1).
 - **Glob sur `target/*-SNAPSHOT.jar`** : quatre jars, `unzip -l` refuse et les comptages
   affichent 0. Toujours nommer le jar.
-- **Annonces devenues fausses.** Les notes jusqu'à v3.4.2 disent que Pterodactyl4J est vérifié à
-  la main parce que Dependabot ne l'indexe pas ; Renovate le suit désormais. Ne pas recopier
-  une phrase d'une release précédente sans la revérifier.
+- **Annonces devenues fausses.** Les notes jusqu'à v3.4.2 parlent du suivi de Pterodactyl4J, que le
+  projet n'utilise plus. Ne pas recopier une phrase d'une release précédente sans la revérifier.
 - **Promesse de comportement non vérifiée.** Le brouillon de v3.4.3 affirmait qu'après une panne
   du panel « la tentative suivante marche » ; le code (`MinecraftServer`, fenêtre de 15 min en
   `STARTING`) disait le contraire. Pour chaque phrase qui décrit ce qui se passe en cas

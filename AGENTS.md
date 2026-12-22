@@ -184,10 +184,9 @@ Two ways this has gone wrong, both silently:
 that `canAdminister` was never called — the per-server rights path was dead code
 that no test could reach. Investigate before adjusting the mutation.
 
-**Line endings are mixed.** Tracked files are CRLF; the Edit and Write tools
-produce LF. Python patterns written with `\n` fail on old files and patterns
-with `\r\n` fail on new ones — this has cost several wasted cycles. Prefer the
-Edit tool, or match with `\r?\n`.
+**Line endings depend on the checkout.** Files here are LF, but a Windows
+checkout can turn them into CRLF, and a pattern written for one silently misses
+the other. Prefer the Edit tool, or match with `\r?\n`.
 
 **Audit by sweeping, not by recalling.** Both incomplete internationalisation
 passes came from checking the paths that came to mind instead of grepping the
@@ -226,16 +225,17 @@ working tree merges them; the split afterwards is fiddly. Stage by path.
   Adventure on Velocity, `bungeecord-config` on BungeeCord, slf4j and the
   annotation jars on both. Adventure stays shaded for BungeeCord, which does not
   ship it. Guava is excluded at the source (`bungeecord-config` declares it but
-  never calls it). The 3.4.2 jars were 5.2 MB, half of it Guava; they are now
-  about 1.2 MB (Velocity) and 2.0 MB (BungeeCord). This is done with shade
+  never calls it). The 3.4.2 jars were 5.2 MB, half of it Guava; in 3.4.5
+  they are about 0.25 MB (Velocity) and 1.1 MB (BungeeCord). This is done with shade
   `artifactSet` excludes, not `provided`: a dependency arriving through `common`
   at compile scope keeps the wider scope whatever a platform module declares,
   which is how Guava stayed shaded until 3.4.2. No test sees this — a missing
   class only fails on a real proxy. Re-check against the proxy jars when adding
   a runtime dependency.
-- **Dependency updates come from Renovate** (`renovate.json5`), which replaced
-  Dependabot. Work each PR through the `update-deps` skill
-  (`.claude/skills/update-deps/`), not on a green build alone.
+- **Dependency updates come from Renovate** (`renovate.json5`); Dependabot
+  only opens security fixes (`.github/dependabot.yml`). Work each PR
+  through the `update-deps` skill (read `.claude/skills/update-deps/SKILL.md` if
+  your tool does not load skills), not on a green build alone.
 - **Pelican panels older than `1.0.0-beta15`** never display the full API token,
   only its 16-character identifier, which yields a `401`. See the README.
 - **Mockito is attached as an explicit `-javaagent`**, wired through
@@ -261,12 +261,15 @@ working tree merges them; the split afterwards is fiddly. Stage by path.
 
 ## Releasing
 
+The full procedure is in `.claude/skills/release/SKILL.md`: read it before
+publishing, whatever agent tool you are. The steps below are the summary.
+
 The version on `master` stays a `-SNAPSHOT`; the release workflow strips it at
 build time.
 
 1. `mvn versions:set -DnewVersion=X.Y.Z-SNAPSHOT -DgenerateBackupPoms=false -DprocessAllModules`
 2. Commit and push to `master`.
-3. `gh release create vX.Y.Z --target master --title "vX.Y.Z - …" --notes-file …`
+3. Once CI is green on that commit, `gh release create vX.Y.Z --target <its full SHA> --title "vX.Y.Z - …" --notes-file …`
 
 Tags are prefixed `v`; release titles read `vX.Y.Z - Short description`. The
 `Release Build` workflow then attaches both jars automatically.
@@ -280,7 +283,7 @@ reassuring only if it is stated.
 `git describe --tags --abbrev=0` and `git log <tag>..HEAD` settle it; assuming
 from memory once nearly published a duplicate.
 
-Before tagging, confirm the four things that a green suite does not:
+Before tagging, confirm what a green suite does not:
 
 ```bash
 V=panel-auto-starter-velocity/target/panel-auto-starter-velocity-*[0-9]-SNAPSHOT.jar
