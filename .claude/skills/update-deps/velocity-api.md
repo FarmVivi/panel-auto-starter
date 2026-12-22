@@ -5,8 +5,9 @@ Annexe du skill `update-deps`. Tout ce qui suit a été vérifié lors du passag
 
 ## Trouver ce qui a changé
 
-PaperMC ne publie presque pas de release GitHub (4.3.0 n'en a pas) et ne tague pas toutes les
-versions (pas de `v4.2.0`). La source fiable est l'historique de `gradle.properties` : chaque
+Depuis 4.3.1, les versions ont un tag et une release GitHub avec des notes : comparer les tags
+(`compare/v4.4.0...v4.4.1`) suffit. Avant, c'est irrégulier (pas de release 4.3.0, pas de tag
+`v4.2.0`) ; la source fiable est l'historique de `gradle.properties` : chaque
 version y a son commit « Release X.Y.Z ».
 
 ```bash
@@ -34,4 +35,6 @@ Velocity embarque Adventure, slf4j, Guava et Gson ; le shade Velocity les exclut
 
 Compiler contre une version plus récente ne casse un proxy plus ancien que si le code appelle une
 API ajoutée entre-temps. Chercher les `@since` des méthodes ajoutées dans le diff de `api/`, puis
-les chercher dans `panel-auto-starter-velocity`. Le réseau de production tourne en Velocity 4.1.
+les chercher dans `panel-auto-starter-velocity`. Exemple :
+`KickedFromServerEvent#getPlayerFriendlyKickMessage` (4.4.1) n'est pas adoptée, elle donnerait un
+`NoSuchMethodError` sur un proxy plus ancien. Le réseau de production tourne en Velocity 4.1.

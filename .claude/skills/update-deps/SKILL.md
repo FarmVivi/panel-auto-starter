@@ -128,13 +128,17 @@ la PR reflète le travail, ou en local puis fermer la PR : le demander à l'util
 
 ### 6. Vérifier
 
-- `mvn clean verify -P release` avec **JDK 25**, à lire dans `mvn -v` : le `java` du shell
-  peut être un autre JDK (1.8 sur ce poste) sans que Maven l'utilise.
+- `mvn clean verify -P release` avec **JDK 25**, à lire dans `mvn -v`, pas dans `java -version`.
+  Sur ce poste, `mvn` n'est pas dans le PATH (`~/maven/apache-maven-*/bin`) et le seul JDK
+  installé est le 27 : prendre un Temurin 25 dans le scratchpad (API Adoptium, somme SHA-256
+  vérifiée) et le désigner par `JAVA_HOME`.
 - Sous un bac à sable, les tests du client REST doivent pouvoir ouvrir un port local.
   Si le serveur X11 est inaccessible, lancer Maven avec
   `JDK_JAVA_OPTIONS=-Djava.awt.headless=true` pour les tests de favicon.
 - **Zéro nouveau warning.** Faire le build de référence sur `master` **avant** de bumper, puis
-  comparer en neutralisant les numéros de ligne :
+  comparer en neutralisant les numéros de ligne. Les deux builds peuvent tourner en même temps
+  dans deux `git clone` du scratchpad (50 s chacun), sans toucher au `target/` du dépôt ;
+  neutraliser alors aussi le chemin du clone :
 
   ```bash
   mvn -B clean verify -P release > build-before.log 2>&1   # avant le bump
@@ -235,8 +239,15 @@ déclarer l'action vérifiée.
 
 ## MAJ en attente
 
-Velocity 4.4.0 et PacketEvents 2.15.1 prennent en charge Minecraft 26.4.
-L'essai du menu coffre avec un client 26.4 sur un vrai proxy reste à faire.
+L'essai du menu coffre avec un client 26.4 ou 26.4.1 sur un vrai proxy reste à faire.
+
+### packetevents-api 2.15.1 → version avec 26.4.1
+
+Bloquant : `velocity-api` 4.4.1 connaît Minecraft 26.4.1 (protocole 779), PacketEvents 2.15.1
+s'arrête à 26.4 (778) et ramène 779 à `V_26_4`. Le commit amont `6be44db815` n'ajoute que des
+constantes, sans changement de format : dégradation supposée sans effet, non essayée en jeu.
+Levé quand : une version publiée contient `V_26_4_1` dans `ClientVersion.java`
+(`gh release list -R retrooper/packetevents`, puis lire le fichier au tag).
 
 <!-- Format : ### <dépendance> <actuelle> → <cible>
      Bloquant : … (mesuré comment)
