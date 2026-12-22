@@ -306,6 +306,51 @@ public class PlayerKickedEventListenerTest {
     }
 
     /**
+     * Un serveur vanilla, Fabric ou Paper récent n'annonce pas « Server closed » en toutes
+     * lettres : il envoie la clé que le client traduira. Le proxy ne la connaît
+     * pas, et la mise à plat du motif rend la clé brute.
+     */
+    @Test
+    public void testVanillaTranslatableShutdownReasonIsCaught() {
+        givenServerStillRunning();
+
+        PlayerKickedEvent event = kickedFrom(managedServer,
+                Component.translatable("multiplayer.disconnect.server_shutdown"));
+
+        assertSame(queueServer, event.getRedirectTo());
+    }
+
+    /**
+     * Une expulsion vanilla sans motif passe elle aussi par une clé : seule
+     * celle de l'arrêt doit être rattrapée.
+     */
+    @Test
+    public void testVanillaTranslatableKickIsNotCaught() {
+        givenServerStillRunning();
+
+        PlayerKickedEvent event = kickedFrom(managedServer,
+                Component.translatable("multiplayer.disconnect.kicked"));
+
+        assertNull(event.getRedirectTo());
+    }
+
+    /**
+     * Vider la liste, c'est ne se fier qu'à l'état du serveur : la clé vanilla
+     * ne doit pas contourner ce choix.
+     */
+    @Test
+    public void testExplicitlyEmptyListAlsoIgnoresTheVanillaKey() {
+        when(mockConfiguration.getStringList(PlayerKickedEventListener.SHUTDOWN_REASONS_PATH))
+                .thenReturn(java.util.List.of());
+        givenServerStillRunning();
+
+        PlayerKickedEvent event = kickedFrom(managedServer,
+                Component.translatable("multiplayer.disconnect.server_shutdown"));
+
+        assertNull(event.getRedirectTo());
+    }
+
+    /**
      * Les couleurs du motif ne doivent pas empêcher la comparaison.
      */
     @Test

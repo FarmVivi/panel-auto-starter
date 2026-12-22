@@ -39,6 +39,14 @@ public class PlayerKickedEventListener extends EventAdapter {
             "Serveur fermé",
             "Multiplayer is disabled");
 
+    /**
+     * Clé par laquelle un serveur vanilla, Fabric ou Paper récent annonce son
+     * arrêt, et le texte que le client affiche à la place. BungeeCord la
+     * traduit lui-même ; Velocity la transmet telle quelle.
+     */
+    private static final String VANILLA_SHUTDOWN_KEY = "multiplayer.disconnect.server_shutdown";
+    private static final String VANILLA_SHUTDOWN_TEXT = "server closed";
+
     private final PanelAutoStarter plugin;
     private final PendingNotifications pendingNotifications;
 
@@ -113,6 +121,12 @@ public class PlayerKickedEventListener extends EventAdapter {
             return true;
         }
 
+        // Le proxy n'a pas les traductions du jeu : la mise a plat rend la cle
+        // brute, qu'aucun motif lisible ne reconnaitrait. On compare donc aussi
+        // le texte que le joueur aurait lu. La forme brute reste comparee, pour
+        // qui aurait inscrit la cle elle-meme dans sa configuration.
+        String readable = plain.replace(VANILLA_SHUTDOWN_KEY, VANILLA_SHUTDOWN_TEXT);
+
         // Le config.yml n'est copie qu'a la premiere installation : sans defaut
         // code en dur, une installation existante lirait une liste vide et ne
         // reconnaitrait jamais un arret lance depuis le panel. On ne retombe sur
@@ -122,7 +136,11 @@ public class PlayerKickedEventListener extends EventAdapter {
                 ? plugin.getConfig().getStringList(SHUTDOWN_REASONS_PATH)
                 : DEFAULT_SHUTDOWN_REASONS;
         for (String pattern : patterns) {
-            if (!pattern.isBlank() && plain.contains(pattern.toLowerCase(Locale.ROOT).trim())) {
+            if (pattern.isBlank()) {
+                continue;
+            }
+            String expected = pattern.toLowerCase(Locale.ROOT).trim();
+            if (plain.contains(expected) || readable.contains(expected)) {
                 return true;
             }
         }
