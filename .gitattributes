@@ -1,2 +1,6 @@
-# core.autocrlf ressort les fichiers en CRLF ; bash refuse un script en CRLF.
-*.sh text eol=lf
+# Fins de ligne : LF partout, Windows compris (memes dossiers lus par Windows, WSL et Linux).
+* text=auto eol=lf
+
+# Scripts Windows : cmd.exe attend du CRLF.
+*.[cC][mM][dD] text eol=crlf
+*.[bB][aA][tT] text eol=crlf
