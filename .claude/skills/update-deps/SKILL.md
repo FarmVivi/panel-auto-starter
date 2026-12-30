@@ -65,7 +65,8 @@ lui-même et ne dépend pas de la médiation.
 ### 1. Cadrer l'usage réel (toujours en premier)
 
 - Les versions sont des propriétés du `pom.xml` racine (`<properties>`), gérées dans
-  `<dependencyManagement>` et `<pluginManagement>`. Les modules n'en déclarent aucune.
+  `<dependencyManagement>` et `<pluginManagement>`. Seule exception : le module bungee épingle
+  les transitives vulnérables de `bungeecord-api` (voir « Alertes de sécurité »).
 - Chercher **toutes les autres références** à la version ou à ses contraintes :
   `grep -rn "<artefact>\|<version>" --include=*.md --include=*.yml --include=*.json5 .`
   (README, AGENTS.md, workflows, `renovate.json5`).
@@ -128,10 +129,13 @@ la PR reflète le travail, ou en local puis fermer la PR : le demander à l'util
 
 ### 6. Vérifier
 
-- `mvn clean verify -P release` avec **JDK 25**, à lire dans `mvn -v`, pas dans `java -version`.
-  Sur ce poste, `mvn` n'est pas dans le PATH (`~/maven/apache-maven-*/bin`) et le seul JDK
-  installé est le 27 : prendre un Temurin 25 dans le scratchpad (API Adoptium, somme SHA-256
-  vérifiée) et le désigner par `JAVA_HOME`.
+- `mvn clean verify -P release` avec **JDK 25** et **Maven 3.9+**, à lire dans `mvn -v`, pas dans
+  `java -version`. L'outillage varie d'un poste à l'autre, chercher avant de télécharger :
+  - poste Windows : le `mvn` du PATH est un 3.8.6 en JDK 21, inutilisable. Prendre le Maven
+    embarqué par IntelliJ (`<IntelliJ>/plugins/maven-plugin/lib/maven3/bin/mvn`, 3.9.16) et
+    `JAVA_HOME` sur `C:/Program Files/Eclipse Adoptium/jdk-25*` ;
+  - poste sans JDK 25 (`mvn` dans `~/maven/apache-maven-*/bin`) : Temurin 25 dans le scratchpad
+    (API Adoptium, somme SHA-256 vérifiée).
 - Sous un bac à sable, les tests du client REST doivent pouvoir ouvrir un port local.
   Si le serveur X11 est inaccessible, lancer Maven avec
   `JDK_JAVA_OPTIONS=-Djava.awt.headless=true` pour les tests de favicon.
@@ -207,6 +211,26 @@ l'absence de mise à jour) du skill dans le rapport final.
 
 
 - **JDK de la CI** : LTS seulement (règle dans `renovate.json5`).
+
+## Alertes de sécurité
+
+Renovate ne propose rien pour une **transitive** : les alertes se lisent à part.
+
+```bash
+gh api "repos/FarmVivi/panel-auto-starter/dependabot/alerts?state=open&per_page=100" --jq \
+  '.[]|[.number,.security_advisory.severity,.dependency.package.name,.dependency.manifest_path,.security_vulnerability.first_patched_version.identifier,.security_advisory.ghsa_id]|@tsv'
+gh api advisories/<GHSA>      # sans « / » initial, que Git Bash réécrit en chemin Windows
+```
+
+Le « runtime » affiché par Dependabot est trompeur : il couvre aussi `provided`. Avant de parler
+de faille livrée, prouver l'exposition : `dependency:tree -Dverbose` (qui la tire), références au
+bytecode dans `target/classes`, présence dans les deux jars.
+
+Netty et Guava arrivent par `bungeecord-api`, dont les releases sont rares. Ils sont épinglés
+dans le `dependencyManagement` du **module bungee** (`netty.version`, `guava.version` à la
+racine), aux versions du `pom.xml` de BungeeCord `master`. À la racine, l'épinglage figerait la
+Guava de `velocity-api`. Le retirer quand une release de `bungeecord-api` les aura montés.
+Comparer les CRC (`unzip -v`) des jars avant/après prouve que le livré ne bouge pas.
 
 ## Renovate
 

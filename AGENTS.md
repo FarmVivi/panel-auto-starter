@@ -28,6 +28,9 @@ in `common`.
 with a confusing `package ServerPing does not exist`. This is a Velocity 4
 constraint, not a project choice.
 
+**Maven 3.9 or later is required too**: surefire 3.7.0, templating 3.2.1 and
+maven-source-plugin 3.5.0 refuse to run on anything older.
+
 ```bash
 mvn clean verify -P release      # full build, tests, sources, javadoc
 mvn clean test                   # tests only
