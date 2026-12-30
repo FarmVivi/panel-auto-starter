@@ -39,6 +39,10 @@
         <!-- bungeecord-api et bungeecord-config partagent la meme ligne de version -->
         <bungeecord.version>1.21-R0.4</bungeecord.version>
         <velocity.version>4.4.1</velocity.version>
+        <!-- Transitives de bungeecord-api, epinglees dans le module bungee
+             seulement : voir son dependencyManagement. -->
+        <netty.version>4.2.22.Final</netty.version>
+        <guava.version>33.8.0-jre</guava.version>
         <junit.version>6.1.3</junit.version>
         <snakeyaml.version>2.7</snakeyaml.version>
         <mockito.version>5.25.0</mockito.version>

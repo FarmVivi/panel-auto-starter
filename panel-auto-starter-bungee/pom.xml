@@ -13,6 +13,30 @@
     <name>PanelAutoStarter-BungeeCord</name>
     <description>BungeeCord proxy plugin implementation for Panel Auto Starter</description>
 
+    <!-- bungeecord-api 1.21-R0.4, derniere release publiee, tire un Netty et une
+         Guava vulnerables. Le plugin n'appelle ni l'un ni l'autre et ne les
+         embarque pas : c'est le proxy qui les fournit, et c'est sa mise a jour
+         qui protege un serveur. Les epingler ici assainit seulement ce contre
+         quoi on compile, aux versions du BungeeCord courant (26.1-R0.1-SNAPSHOT).
+         Pas dans le POM parent : cela figerait aussi la Guava que velocity-api
+         choisit. A retirer quand une release de bungeecord-api les aura montes. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-bom</artifactId>
+                <version>${netty.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
     <dependencies>
         <!-- Panel Auto Starter Common -->
         <dependency>
